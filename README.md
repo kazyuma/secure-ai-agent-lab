@@ -2,7 +2,9 @@
 
 A personal engineering portfolio project exploring how an AI-assisted workflow can be useful without giving a model unrestricted authority.
 
-**Status:** Design and acceptance criteria established. Implementation and test results are not yet complete. This repository is private while the project is developed and reviewed.
+**Status:** Milestone 1 implemented and verified offline: 15 deterministic tests passed with Python 3.12.16. The scoped policy gate, read-only synthetic records and held update proposals are working. Human approval binding, execution and replay safeguards remain planned. This repository is private during development.
+
+See [Milestone 1](MILESTONE.md) for the implementation, reproducible commands, test cases, limitations and interview exercise. Run `python -m unittest -v` and `python policy_lab.py` from the project root.
 
 ## Problem
 
@@ -53,7 +55,7 @@ flowchart LR
 ## Development milestones
 
 - [x] Define a small independent portfolio problem, workflow, security boundaries and acceptance criteria.
-- [ ] Implement typed requests, proposals and a deterministic policy gate in Python.
+- [x] Implement typed requests, proposals and a deterministic policy gate in Python.
 - [ ] Implement approval binding, a simulated executor, idempotency and an audit trail.
 - [ ] Add repeatable automated tests, including negative cases, and a walkthrough with expected output.
 - [ ] Add reproducible setup, design decisions, limitations and a short demo.
