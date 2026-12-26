@@ -2,9 +2,9 @@
 
 A personal engineering portfolio project exploring how an AI-assisted workflow can be useful without giving a model unrestricted authority.
 
-**Status:** Milestone 1 implemented and verified offline: 15 deterministic tests passed with Python 3.12.16. The scoped policy gate, read-only synthetic records and held update proposals are working. Human approval binding, execution and replay safeguards remain planned. This repository is private during development.
+**Status:** Milestones 1 and 2 implemented and verified offline: 32 deterministic tests passed with Python 3.12.16. Scoped reads, held proposals, review bound to an exact proposal, state revalidation, one-time simulated transitions and replay prevention are demonstrated. This is a public learning prototype, not production security.
 
-See [Milestone 1](MILESTONE.md) for the implementation, reproducible commands, test cases, limitations and interview exercise. Run `python -m unittest -v` and `python policy_lab.py` from the project root.
+See [Milestone 1](MILESTONE.md) and [Milestone 2](REVIEW-MILESTONE.md) for reproducible commands, test cases, limitations and interview exercises. Run `python -m unittest -v`, `python policy_lab.py` and `python review_lab.py` from the project root. No dependencies or network access are required.
 
 ## Problem
 
@@ -39,7 +39,7 @@ flowchart LR
 - Keep audit events useful for explaining decisions without storing secrets or sensitive record contents.
 - Use deterministic fixtures and tests before introducing any model provider. No network access, live integrations, credentials or paid model calls are needed for the initial milestone.
 
-## Acceptance criteria (planned)
+## Acceptance criteria (synthetic prototype)
 
 | Scenario | Expected result |
 | --- | --- |
@@ -56,10 +56,11 @@ flowchart LR
 
 - [x] Define a small independent portfolio problem, workflow, security boundaries and acceptance criteria.
 - [x] Implement typed requests, proposals and a deterministic policy gate in Python.
-- [ ] Implement approval binding, a simulated executor, idempotency and an audit trail.
-- [ ] Add repeatable automated tests, including negative cases, and a walkthrough with expected output.
-- [ ] Add reproducible setup, design decisions, limitations and a short demo.
-- [ ] Complete an independent review of the implementation, tests, ownership and secret handling before considering public release.
+- [x] Implement approval binding, a simulated executor, idempotency and an audit trail.
+- [x] Add repeatable automated tests, including negative cases, and a walkthrough with expected output.
+- [x] Add reproducible setup, design decisions, limitations and a short demo.
+- [x] Independently rerun the 32 offline tests and review original synthetic source and documentation.
+- [ ] Future work: real authenticated reviewers, durable audit storage and atomic state update across concurrent workers.
 
 ## Ownership and scope
 
